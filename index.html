@@ -41,6 +41,8 @@ padding:14px 18px;border-radius:50px;text-decoration:none;z-index:999;
 .grid{grid-template-columns:1fr;}
 .footer-grid{grid-template-columns:1fr;}
 }
+
+.property-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0}.property-inquiry{min-width:0;background:#fff;color:#142434;border:1px solid #dedbd4;border-radius:12px;padding:22px;text-align:left;overflow-wrap:anywhere}.property-inquiry h3{margin:0 0 12px;font-size:19px}.property-link{display:inline-block;background:#e4bd75;color:#162a40;font-weight:700;text-decoration:none;padding:12px 15px;border-radius:8px}.cf-turnstile{max-width:100%;margin:12px 0}*{box-sizing:border-box}img{max-width:100%}input,textarea,select{min-width:0;max-width:100%}form,.card,.section,.lead-grid>div{min-width:0;overflow-wrap:anywhere}@media(max-width:740px){.property-grid,.cards,.lead-grid,.grid,.footer-grid{grid-template-columns:minmax(0,1fr)!important}.section{padding:36px 16px}.hero{padding:48px 16px}.card{padding:16px}.hero h1{font-size:clamp(30px,9vw,44px)}nav,.menu{display:flex;flex-wrap:wrap;gap:10px;min-width:0}header{padding:16px;gap:12px}nav a,.menu a{margin:0;font-size:14px}.actions a{max-width:100%}.cf-turnstile{width:100%}.call-btn{bottom:10px;right:10px}footer{padding-bottom:85px}}
 </style>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
@@ -66,7 +68,7 @@ EN | ES
 
 <!-- HERO -->
 <div class="hero">
-<h1 id="title">Open House This Weekend • Limited Spots</h1>
+<h1 id="title">Explore Central Florida Homes • Request a Visit</h1>
 <p id="subtitle">Get full details and schedule your visit with Miguel Lopez</p>
 </div>
 
@@ -80,7 +82,7 @@ EN | ES
 <input id="phone" name="phone" placeholder="Phone Number" required>
 <input id="email" name="email" placeholder="Email" required>
 <textarea id="notes" name="notes" placeholder="Budget, area, timeline..."></textarea>
-<div class="cf-turnstile" data-sitekey="0x4AAAAAAGU1zB8qQRCJcb9h" data-action="realty_lead" data-response-field="false" data-callback="crmVerified" data-expired-callback="crmExpired" data-error-callback="crmExpired" style="max-width:100%;margin:10px auto"></div>
+<div class="cf-turnstile" data-sitekey="0x4AAAAAAGU1zB8qQRCJcb9h" data-action="realty_lead" data-size="flexible" data-response-field="false" data-callback="crmVerified" data-expired-callback="crmExpired" data-error-callback="crmExpired" style="max-width:100%;margin:10px auto"></div>
 <p id="crmNotice" style="font-size:12px">Your inquiry is sent to Miguel and may be stored in his customer management system for follow-up.</p>
 <p id="crmStatus" role="status" aria-live="polite"></p>
 <button type="submit" id="formBtn">Get Details & Speak with Miguel</button>
@@ -90,6 +92,7 @@ EN | ES
 </div>
 </div>
 
+<section id="properties" class="section"><h2 data-en="Explore properties" data-es="Explora propiedades">Explore properties</h2><p data-en="Contact Miguel for current information or to arrange a visit." data-es="Contacta a Miguel para información actualizada o para coordinar una visita.">Contact Miguel for current information or to arrange a visit.</p><div class="property-grid"><article class="property-inquiry"><h3>1554 Blacksmith Court, Lakeland, FL 33801</h3><p class="property-copy" data-en="Ask Miguel for current availability, pricing and property details." data-es="Consulta con Miguel la disponibilidad, el precio y los detalles actuales.">Ask Miguel for current availability, pricing and property details.</p><a class="property-link" data-property="1554 Blacksmith Court, Lakeland, FL 33801" href="#form" data-en="Request details" data-es="Solicitar información">Request details</a></article><article class="property-inquiry"><h3>26220 Feathergrass Circle, Leesburg, FL 34748</h3><p class="property-copy" data-en="Ask Miguel for current availability, pricing and property details." data-es="Consulta con Miguel la disponibilidad, el precio y los detalles actuales.">Ask Miguel for current availability, pricing and property details.</p><a class="property-link" data-property="26220 Feathergrass Circle, Leesburg, FL 34748" href="#form" data-en="Request details" data-es="Solicitar información">Request details</a></article><article class="property-inquiry"><h3>791 Kapi Drive, Groveland, FL 34736</h3><p class="property-copy" data-en="Ask Miguel for current availability, pricing and property details." data-es="Consulta con Miguel la disponibilidad, el precio y los detalles actuales.">Ask Miguel for current availability, pricing and property details.</p><a class="property-link" data-property="791 Kapi Drive, Groveland, FL 34736" href="#form" data-en="Request details" data-es="Solicitar información">Request details</a></article></div></section>
 <!-- WHY -->
 <div id="why" class="section">
 <h2 id="whyTitle">Why Miguel Lopez</h2>
@@ -208,14 +211,14 @@ nav3.innerText="Propiedades";
 nav4.innerText="Reseñas";
 nav5.innerText="FAQ";
 
-title.innerText="Open House este fin de semana • Cupos limitados";
+title.innerText="Explora casas en Florida Central • Solicita una visita";
 subtitle.innerText="Obtén todos los detalles y agenda tu visita";
 
 formTitle.innerText="Recibe detalles de la propiedad";
 formBtn.innerText="Recibir información y hablar con Miguel";
 formNote.innerText="Toma 10 segundos • Sin presión • Solo información";
 
-name.placeholder="Nombre completo";
+document.getElementById("name").placeholder="Nombre completo";
 phone.placeholder="Teléfono";
 email.placeholder="Correo electrónico";
 notes.placeholder="Presupuesto, área, tiempo...";
@@ -265,7 +268,7 @@ const form=document.getElementById('leadForm'), btn=document.getElementById('for
 let token='',busy=false;
 window.crmVerified=t=>{token=t}; window.crmExpired=()=>{token=''};
 const originalToggle=window.toggleLang;
-window.toggleLang=function(){originalToggle();if(lang==='es')notice.textContent='Su consulta se envía a Miguel y puede guardarse en su sistema de gestión de clientes para seguimiento.'};
+window.toggleLang=function(){originalToggle();document.querySelectorAll('#properties [data-en][data-es]').forEach(el=>el.textContent=el.dataset[lang]);if(lang==='es')notice.textContent='Su consulta se envía a Miguel y puede guardarse en su sistema de gestión de clientes para seguimiento.'};
 form.addEventListener('submit',async function(e){
  e.preventDefault();if(busy)return;busy=true;btn.disabled=true;
  status.textContent=lang==='es'?'Enviando consulta…':'Sending inquiry…';
@@ -283,5 +286,5 @@ form.addEventListener('submit',async function(e){
 });
 })();
 </script>
-</body>
+<script>document.querySelectorAll('[data-property]').forEach(a=>a.addEventListener('click',()=>{const n=document.getElementById('notes');const line='Property inquiry: '+a.dataset.property;if(!n.value.includes(line))n.value=(line+'\n'+n.value).trim()}));</script></body>
 </html>
